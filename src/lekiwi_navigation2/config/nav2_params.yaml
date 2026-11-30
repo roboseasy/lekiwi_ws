@@ -1,6 +1,6 @@
 # LeKiwi base mode Nav2 설정 (PC에서 실행)
 # 출처: yeon-03/lekiwi-pill-pickup @ 9f4a00cfd9dd15e31e73f96825eb86193ef2a20a
-# 변경: 현재 TF, 초기 위치 직접 지정, 반경 0.22, inflation 0.35, Pi에서 필터한 스캔
+# 변경: 현재 TF, 초기 위치 직접 지정, 반경 0.20, inflation 0.28, Pi에서 필터한 스캔
 # 변경 근거: LeKiwi 저장소 docs/hardware/slam_navigation.md
 # 레이저 입력은 모두 Pi lekiwi_scan_filter 출력 /lekiwi/sensor/scan_filtered (제외한 빔은 NaN)
 amcl:
@@ -185,7 +185,7 @@ local_costmap:
       width: 3
       height: 3
       resolution: 0.05
-      robot_radius: 0.22
+      robot_radius: 0.20
       plugins:
       - static_layer
       - obstacle_layer
@@ -213,8 +213,8 @@ local_costmap:
           expected_update_rate: 0.25
       inflation_layer:
         plugin: nav2_costmap_2d::InflationLayer
-        cost_scaling_factor: 3.0
-        inflation_radius: 0.35
+        cost_scaling_factor: 5.0
+        inflation_radius: 0.28
       always_send_full_costmap: true
 global_costmap:
   global_costmap:
@@ -228,7 +228,7 @@ global_costmap:
       # (기본 60 s에 못 찍으면 planner_server 활성화가 실패한다. 2026-10-18 lekiwi04).
       initial_transform_timeout: 600.0
       resolution: 0.05
-      robot_radius: 0.22
+      robot_radius: 0.20
       track_unknown_space: true
       plugins:
       - static_layer
@@ -257,8 +257,8 @@ global_costmap:
           expected_update_rate: 0.25
       inflation_layer:
         plugin: nav2_costmap_2d::InflationLayer
-        cost_scaling_factor: 3.0
-        inflation_radius: 0.35
+        cost_scaling_factor: 5.0
+        inflation_radius: 0.28
       always_send_full_costmap: true
 planner_server:
   ros__parameters:

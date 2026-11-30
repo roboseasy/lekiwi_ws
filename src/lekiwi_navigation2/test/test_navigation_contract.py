@@ -152,7 +152,8 @@ class NavigationContractTest(unittest.TestCase):
 		for name in ['local_costmap', 'global_costmap']:
 			p = PARAMS[name][name]['ros__parameters']
 			self.assertEqual(p['robot_base_frame'], 'base_footprint')
-			self.assertGreaterEqual(p['robot_radius'], 0.22)
+			# 몸통 0.18 m보다 크게. 0.22(접은 팔 끝)면 렉 앞 정거장에서 출발 자리가 '못 가는 칸'이 되어 길을 못 짠다 (208)
+			self.assertGreaterEqual(p['robot_radius'], 0.20)
 			scan = p['obstacle_layer']['scan']
 			self.assertEqual(scan['sensor_frame'], 'lidar_link')
 			self.assertAlmostEqual(scan['obstacle_min_range'], min_range)

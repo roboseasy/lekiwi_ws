@@ -100,7 +100,7 @@ controller_server · behavior_server ─ cmd_vel_nav ─▶ velocity_smoother �
 | AMCL | `nav2_amcl::OmniMotionModel`, 입자 1000 ~ 5000, 빔 120, 거리 0.19 ~ 6.0 m | `set_initial_pose: false` — 초기 위치는 RViz에서 직접 지정 |
 | MPPI | `motion_model: Omni`, 5 Hz × `model_dt` 0.2, 400 samples × 35 steps | `PreferForwardCritic` 없음 (횡이동 허용) |
 | 속도 상한 (velocity_smoother) | x 0.08 m/s, y 0.06 m/s, 회전 0.25 rad/s | 저장소 차체 상한 x 0.11 · y 0.10 · 평면 0.11 m/s · 0.75 rad/s 이내 (베이스 컨트롤러 상한은 2026-10-22부터 0.23 m/s · 1.53 rad/s) |
-| costmap | 반경 0.22 m, inflation 0.35 m, 장애물 0.19 ~ 3.0 m, `expected_update_rate` 0.25 s | `robot_base_frame: base_footprint`, `sensor_frame: lidar_link` |
+| costmap | 반경 0.20 m, inflation 0.28 m (`cost_scaling_factor` 5.0), 장애물 0.19 ~ 3.0 m, `expected_update_rate` 0.25 s | `robot_base_frame: base_footprint`, `sensor_frame: lidar_link` |
 | Collision Monitor | `FootprintApproach` 1.5 s, `source_timeout` 1.0 s | 입력 `cmd_vel_smoothed` → 출력 `cmd_vel` |
 | `enable_stamped_cmd_vel` | `false` | 베이스 컨트롤러는 `geometry_msgs/Twist`를 받는다 |
 
@@ -181,7 +181,7 @@ colcon test-result --verbose
   Nav2 때는 RViz를 하나만 연다. Wi-Fi가 끊기면 RViz가 사라졌다고 판단하기까지 최대 약 20 s 걸린다.
 - 감독 도구는 한 번 토크를 끄면 다시 켜지 않는다. RViz를 다시 열었으면 Nav2 launch를 다시 시작한다.
 - 하부에 거꾸로 단 라이다는 바퀴 부근이 가려진다. Collision Monitor가 모든 장애물을 보는 것은 아니다.
-- 반경 0.22 m는 팔을 포함한 실제 점유 면적과 현장에서 비교해야 한다.
+- 반경 0.20 m는 접은 팔 끝(0.22 m)보다 작다. 0.22 m로는 렉 앞 정거장에서 출발 자리가 못 가는 칸이 되어 길을 못 짰다 (2026-12-01 lekiwi14, `error_code=208`). 팔 쪽은 벽에 2 cm쯤 더 붙을 수 있다.
 - 여러 축을 동시에 명령하면 바퀴 상한 때문에 속도가 비례 축소될 수 있다.
 - 스캔 `time_increment = 0`이라 이동 중 스캔 왜곡을 보정하지 않는다.
 
