@@ -47,7 +47,9 @@ bt_navigator:
     global_frame: map
     robot_base_frame: base_footprint
     odom_topic: /odom
-    bt_loop_duration: 10
+    # [ms] 행동 트리 한 바퀴 주기. 기본 10 ms(100 Hz)는 Pi 에서 bt_navigator 혼자 코어의 27~36% 를 써
+    # load 가 6~12 까지 올랐다 (lekiwi14, 2026-12-01). 로봇이 0.1 m/s(vx_max)로 다녀 30 ms(약 33 Hz) 동안 0.3 cm 간다 — 충분하다
+    bt_loop_duration: 30
     # [ms] 행동 트리가 planner · controller 액션 서버의 목표 수락을 기다리는 시간. 기본 20 ms 는 Pi 에서 모자라
     # 1 Hz 다시 계획 때마다 'Timed out while waiting for action server to acknowledge goal request for
     # compute_path_to_pose' 로 목표가 실패했다 (lekiwi06, 2026-11-07: 경로는 정상인데 6 번 중 5 번 실패)
